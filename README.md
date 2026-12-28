@@ -4,11 +4,14 @@
 
 ## [▶ Provalo nel browser](https://framort.github.io/mini-antifurto/)
 
-[![La pagina di prova durante un allarme](immagini/pagina-allarme.png)](https://framort.github.io/mini-antifurto/)
+<a href="https://framort.github.io/mini-antifurto/"><img src="immagini/notte.webp" width="100%" alt="La pagina di prova di notte: una persona davanti a casa, la sirena e il telefono in allarme"></a>
+<a href="https://framort.github.io/mini-antifurto/"><img src="immagini/giorno.webp" width="100%" alt="La stessa casa di giorno, con un’auto che passa e il telefono tranquillo"></a>
 
-Fai passare una persona o un’auto davanti a una casa disegnata, cambia modo, stacca la corrente. La pagina dice cosa decide e **perché**.
+Scegli una scena (arriva una persona, passa un’auto, va via la corrente, usciamo tutti) e guarda la casa, di giorno o di notte. La pagina dice cosa decide e **perché**. Funziona dal telefono, con la tastiera, e senza nessun suono.
 
-> Zone, regole, tempi e soglie sono inventati, di esempio. Non descrivono nessun impianto vero.
+*Try it in the browser: a tiny rule engine for a home alarm that tells you why it did what it did.*
+
+> La casa è un render. Zone, regole, tempi e soglie sono inventati, di esempio: non descrivono nessun impianto vero.
 
 ## Cosa fa
 
@@ -41,7 +44,8 @@ Non legge orologi e non tocca niente: il tempo arriva dentro l’evento. Per que
 |---|---|
 | [`src/motore.ts`](src/motore.ts) | Regole, episodio, sirena, inserimento automatico |
 | [`src/sentinella.ts`](src/sentinella.ts) | Il controllo dall’esterno |
-| [`src/pagina/app.ts`](src/pagina/app.ts) | Disegna lo stato e traduce i tocchi in eventi |
+| [`src/pagina/app.ts`](src/pagina/app.ts) | Scene, telefono e diario: traduce i tocchi in eventi |
+| [`src/pagina/palco.ts`](src/pagina/palco.ts) | La casa: livelli, passi, auto, sirena |
 
 ## In locale
 
@@ -56,6 +60,10 @@ npm run avvia      # poi apri http://127.0.0.1:4173
 ## Il progetto vero
 
 Questo è un esempio scritto da zero. L’antifurto completo da cui nasce l’idea è raccontato in [MP-Security](https://github.com/framort/mp-security).
+
+## Crediti
+
+La scena è costruita e renderizzata in Blender, con materiali CC0 di [Poly Haven](https://polyhaven.com) e [ambientCG](https://ambientcg.com). Caratteri Source Serif 4 e Source Sans 3 (licenza OFL).
 
 ## Licenza
 

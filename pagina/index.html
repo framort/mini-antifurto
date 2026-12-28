@@ -2,84 +2,156 @@
 <html lang="it">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Mini antifurto: provalo</title>
-<meta name="description" content="Una casa disegnata, un motore a regole e il motivo di ogni decisione. Tutto simulato.">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><circle cx='8' cy='8' r='7' fill='%23e8301a'/></svg>">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0a0f1e">
+<title>Mini antifurto: fai passare qualcuno</title>
+<meta name="description" content="Una casa, un telefono e un antifurto che ti dice cosa ha deciso e perché. Da provare nel browser, tutto simulato.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%230a0f1e'/><path d='M5 23V10l11 10 11-10v13' fill='none' stroke='%23e8301a' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'/></svg>">
+<link rel="preload" href="font/serif-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="font/sans-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="stile.css">
 </head>
-<body>
-<header>
-  <h1>Mini antifurto</h1>
-  <p>Fai passare qualcuno davanti a casa e guarda cosa decide, e perché. Tutto simulato: regole e tempi sono di esempio (<span id="durate"></span>).</p>
+<body data-ora="notte">
+<a class="salta" href="#prova">Vai alla prova</a>
+
+<header class="testata">
+  <p class="marchio"><svg viewBox="0 0 40 18" aria-hidden="true"><path d="M1 13c8 0 6-8 13-8s5 8 12 8 6-4 13-4"/></svg>Mini antifurto</p>
+  <a href="https://github.com/framort/mini-antifurto">Guarda il codice</a>
 </header>
-<main>
-  <section class="scena">
-    <div class="riga">
-      <div class="scelta" role="group" aria-label="Chi passa">
-        <button data-soggetto="persona">Persona</button><button data-soggetto="auto">Auto</button>
+
+<main id="prova">
+  <div class="apertura">
+    <h1>Qualcuno si avvicina. <span>La casa lo sa, e ti dice perché.</span></h1>
+    <p>Un antifurto da provare: fai succedere qualcosa e guarda cosa decide.</p>
+  </div>
+
+  <div class="banco">
+    <figure class="palco" id="palco">
+      <div class="vista" id="vista">
+        <picture id="base-notte" class="base on">
+          <source type="image/avif" srcset="img/base-notte-800.avif 800w, img/base-notte-1280.avif 1280w, img/base-notte-2000.avif 2000w" sizes="(max-width: 700px) 150vw, 72vw">
+          <img src="img/base-notte-1280.webp" srcset="img/base-notte-800.webp 800w, img/base-notte-1280.webp 1280w, img/base-notte-2000.webp 2000w" sizes="(max-width: 700px) 150vw, 72vw" alt="Di sera: una casa con le finestre accese, il giardino, il vialetto, il posto auto e la strada" fetchpriority="high" width="2000" height="1250">
+        </picture>
+        <picture id="base-giorno" class="base"><img alt="" data-base="giorno" width="2000" height="1250"></picture>
+        <picture id="base-buio" class="base"><img alt="" data-base="buio" width="2000" height="1250"></picture>
+        <canvas id="figure" width="2000" height="1250" aria-hidden="true"></canvas>
+        <img id="luce-sirena" alt="">
+        <div id="zone"></div>
       </div>
-      <p class="aiuto">Tocca una zona della casa</p>
+      <div class="velo" aria-hidden="true"></div>
+      <p class="stato-casa" id="stato-casa"><i></i><span>In casa</span></p>
+      <button type="button" class="ora" id="ora"><span class="sole" aria-hidden="true"></span><span id="ora-testo">Guarda di giorno</span></button>
+      <div class="avviso-volante" id="volante" aria-hidden="true"><i></i><div><b></b><span></span></div></div>
+      <figcaption>Render · dati inventati</figcaption>
+    </figure>
+
+    <div class="scenari">
+      <button type="button" class="vai" data-scenario="ladro"><span>Fai passare qualcuno</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></button>
+      <div class="altri" role="group" aria-label="Scene pronte">
+        <button type="button" data-scenario="ladro">Una persona, di notte</button>
+        <button type="button" data-scenario="auto">Passa un’auto</button>
+        <button type="button" data-scenario="corrente">Va via la corrente</button>
+        <button type="button" data-scenario="usciamo">Usciamo tutti</button>
+      </div>
     </div>
-    <svg viewBox="0 0 600 520" aria-label="Casa vista dall'alto">
-      <rect width="600" height="520" rx="18" class="terreno"/>
-      <g data-zona="soggiorno" role="button" tabindex="0">
-        <rect x="120" y="30" width="360" height="160" rx="6" class="stanza"/>
-        <path d="M120 30h360v160H330m-60 0H120Z" class="muro"/>
-        <rect x="150" y="56" width="110" height="46" rx="12" class="mobile"/><circle cx="410" cy="100" r="34" class="mobile"/>
-        <text x="300" y="170">Soggiorno</text>
-      </g>
-      <g data-zona="giardino" role="button" tabindex="0">
-        <rect x="20" y="206" width="560" height="120" rx="10" class="prato"/>
-        <circle cx="66" cy="240" r="24" class="albero"/><circle cx="104" cy="292" r="18" class="albero"/><circle cx="528" cy="250" r="28" class="albero"/>
-        <text x="300" y="306">Giardino</text>
-      </g>
-      <g data-zona="vialetto" role="button" tabindex="0">
-        <rect x="20" y="340" width="560" height="68" rx="10" class="vialetto"/>
-        <text x="300" y="396">Vialetto</text>
-      </g>
-      <g data-zona="strada" role="button" tabindex="0">
-        <rect x="20" y="424" width="560" height="76" rx="6" class="strada"/>
-        <path d="M40 462H560" class="mezzeria"/>
-        <text x="300" y="490">Strada</text>
-      </g>
-      <path class="cavo" d="M480 80H530Q552 80 552 102V520"/>
-      <g id="figura-persona" class="figura"><circle cy="-16" r="10"/><path d="M-13 18c0-15 6-23 13-23s13 8 13 23z"/></g>
-      <g id="figura-auto" class="figura"><rect x="-32" y="-12" width="64" height="24" rx="8"/><path d="M-16-12l8-12h18l10 12z"/><circle cx="-17" cy="13" r="7"/><circle cx="17" cy="13" r="7"/></g>
-    </svg>
-    <p id="conto" aria-live="polite"></p>
+
+    <section class="verdetto calmo" id="verdetto" aria-live="polite" aria-atomic="true">
+      <p class="cosa" id="cosa">È tutto tranquillo.</p>
+      <p class="perche" id="perche">Siete in casa: chi sta in giardino o in soggiorno non fa scattare niente.</p>
+      <button type="button" class="azione" id="azione" hidden></button>
+    </section>
+
+    <div class="telefono" id="telefono">
+      <div class="scocca">
+        <div class="schermo">
+          <div class="barra"><span id="orologio">23:14</span><span class="isola"></span><span class="tacche" aria-hidden="true"><i></i><i></i><i></i><b></b></span></div>
+          <div class="notifica" id="notifica"><span class="app-ico"></span><div><b></b><p></p></div></div>
+          <div class="app" id="app">
+            <div class="app-testa">
+              <div><p>Casa Bassi</p><h2 id="app-stato">Tutto tranquillo</h2></div>
+              <span class="tondo" aria-hidden="true">MB</span>
+            </div>
+            <div class="camera" id="camera">
+              <img id="cam-img" alt="Telecamera Ingresso: nessuno" width="720" height="480" src="img/cam-ingresso-vuota-notte.webp">
+              <span class="riquadro" id="riquadro"><em></em></span>
+              <p class="cam-nome"><i></i><span id="cam-nome">Ingresso</span><time id="cam-ora">26/11 23:14:07</time></p>
+              <p class="cam-muta">Nessun segnale</p>
+            </div>
+            <div class="modi" role="group" aria-label="Modo dell’impianto">
+              <button type="button" data-modo="casa">In casa</button>
+              <button type="button" data-modo="notte">Notte</button>
+              <button type="button" data-modo="fuori">Fuori</button>
+            </div>
+            <h3>Oggi</h3>
+            <ol class="diario" id="diario"></ol>
+          </div>
+          <div class="pieno" id="pieno" role="alertdialog" aria-labelledby="pieno-titolo" aria-describedby="pieno-testo" hidden>
+            <p class="pieno-ora" id="pieno-conto"></p>
+            <h2 id="pieno-titolo">Allarme</h2>
+            <p id="pieno-testo"></p>
+            <div class="pieno-scatto"><img id="pieno-img" alt="" width="720" height="480"><span class="riquadro" id="pieno-riquadro"><em></em></span></div>
+            <button type="button" id="sono-io">Sono io: spegni la sirena</button>
+            <button type="button" id="chiudi" class="muto">Lascia suonare</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <section class="tuo" aria-labelledby="t-tuo">
+    <div class="intro">
+      <h2 id="t-tuo">Ora decidi tu</h2>
+      <p>Tocca un punto sulla casa, oppure usa questi comandi.</p>
+    </div>
+    <div class="comando">
+      <h3>Chi passa, e dove</h3>
+      <div class="segmenti" role="group" aria-label="Chi passa">
+        <button type="button" data-soggetto="persona">Una persona</button><button type="button" data-soggetto="auto">Un’auto</button>
+      </div>
+      <div class="dove" role="group" aria-label="Dove passa">
+        <button type="button" data-passa="strada">In strada</button>
+        <button type="button" data-passa="vialetto">Sul vialetto</button>
+        <button type="button" data-passa="giardino">In giardino</button>
+        <button type="button" data-passa="soggiorno">In soggiorno</button>
+      </div>
+    </div>
+    <div class="comando">
+      <h3>Chi c’è in casa</h3>
+      <div class="fonti">
+        <button type="button" data-fonte="portachiavi"><span>Portachiavi</span><strong></strong></button>
+        <button type="button" data-fonte="sensore"><span>Sensore interno</span><strong></strong></button>
+        <button type="button" data-fonte="calendario"><span>Calendario</span><strong></strong></button>
+      </div>
+      <p class="nota">Si inserisce da solo soltanto se tutte e tre dicono «fuori». Nel dubbio, no.</p>
+    </div>
+    <div class="comando">
+      <h3>Se salta la corrente</h3>
+      <p class="sentinella" id="sentinella"><i></i><span><b>Sentinella esterna</b><span id="vita"></span></span></p>
+      <button type="button" class="largo" id="spina">Stacca la corrente</button>
+      <p class="nota">La sentinella sta fuori dall’impianto: se il segnale di vita smette di arrivare, avvisa lei.</p>
+    </div>
   </section>
 
-  <section class="pannello">
-    <div id="decisione" class="calmo" aria-live="polite">
-      <h2 id="titolo">Tutto tranquillo</h2>
-      <p id="motivo">In modo «casa» chi sta in giardino o in soggiorno non fa scattare niente.</p>
-    </div>
-
-    <h3>Modo</h3>
-    <div class="scelta" role="group" aria-label="Modo">
-      <button data-modo="casa">Casa</button><button data-modo="notte">Notte</button><button data-modo="fuori">Fuori</button>
-    </div>
-
-    <h3>Chi c’è, secondo tre fonti inventate</h3>
-    <div class="fonti">
-      <button data-fonte="portachiavi">Portachiavi <strong></strong></button>
-      <button data-fonte="sensore">Sensore interno <strong></strong></button>
-      <button data-fonte="calendario">Calendario <strong></strong></button>
-    </div>
-    <p class="aiuto">Si inserisce da solo soltanto se tutte e tre dicono «fuori».</p>
-
-    <h3>E se salta tutto?</h3>
-    <div id="sentinella" class="calmo">
-      <p><b>Sentinella esterna</b> <span id="vita"></span></p>
-      <button id="spina">Stacca la corrente</button>
-    </div>
-
-    <h3>Diario</h3>
-    <ol id="diario"></ol>
+  <section class="regole" aria-labelledby="t-regole">
+    <h2 id="t-regole">Quattro cose che un buon antifurto deve fare</h2>
+    <ol>
+      <li><b>Non gridare al lupo.</b> Un’auto non fa mai suonare la sirena.</li>
+      <li><b>Avvisarti una volta.</b> Dieci rilevamenti ravvicinati sono un solo episodio.</li>
+      <li><b>Smettere da sé.</b> La sirena ha sempre un tempo massimo: qui <span id="durata">15</span> secondi.</li>
+      <li><b>Dire quando è lui a stare male.</b> Senza corrente, qualcuno se ne accorge.</li>
+    </ol>
   </section>
+
+  <aside class="invito">
+    <p>Vuoi un impianto così?</p>
+    <a href="https://mp-software.org">mp-software.org</a>
+  </aside>
 </main>
-<footer>Codice e prove nel repository <a href="https://github.com/framort/mini-antifurto">framort/mini-antifurto</a> · di <a href="https://mp-software.org">Francesco Mortillaro</a></footer>
+
+<footer>
+  <p>Tutto è simulato: casa, persone, regole e tempi sono inventati e non descrivono nessun impianto vero.</p>
+  <p>Di <a href="https://mp-software.org">Francesco Mortillaro</a> · <a href="https://github.com/framort/mini-antifurto">codice e test</a> · Materiali e luci CC0 da <a href="https://polyhaven.com">Poly Haven</a> e <a href="https://ambientcg.com">ambientCG</a>, resa con Blender.</p>
+</footer>
 <script type="module" src="js/pagina/app.js"></script>
 </body>
 </html>
