@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mini antifurto: provalo</title>
+<meta name="description" content="Una casa disegnata, un motore a regole e il motivo di ogni decisione. Tutto simulato.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><circle cx='8' cy='8' r='7' fill='%23e8301a'/></svg>">
+<link rel="stylesheet" href="stile.css">
+</head>
+<body>
+<header>
+  <h1>Mini antifurto</h1>
+  <p>Fai passare qualcuno davanti a casa e guarda cosa decide, e perché. Tutto simulato: regole e tempi sono di esempio (<span id="durate"></span>).</p>
+</header>
+<main>
+  <section class="scena">
+    <div class="riga">
+      <div class="scelta" role="group" aria-label="Chi passa">
+        <button data-soggetto="persona">Persona</button><button data-soggetto="auto">Auto</button>
+      </div>
+      <p class="aiuto">Tocca una zona della casa</p>
+    </div>
+    <svg viewBox="0 0 600 520" aria-label="Casa vista dall'alto">
+      <rect width="600" height="520" rx="18" class="terreno"/>
+      <g data-zona="soggiorno" role="button" tabindex="0">
+        <rect x="120" y="30" width="360" height="160" rx="6" class="stanza"/>
+        <path d="M120 30h360v160H330m-60 0H120Z" class="muro"/>
+        <rect x="150" y="56" width="110" height="46" rx="12" class="mobile"/><circle cx="410" cy="100" r="34" class="mobile"/>
+        <text x="300" y="170">Soggiorno</text>
+      </g>
+      <g data-zona="giardino" role="button" tabindex="0">
+        <rect x="20" y="206" width="560" height="120" rx="10" class="prato"/>
+        <circle cx="66" cy="240" r="24" class="albero"/><circle cx="104" cy="292" r="18" class="albero"/><circle cx="528" cy="250" r="28" class="albero"/>
+        <text x="300" y="306">Giardino</text>
+      </g>
+      <g data-zona="vialetto" role="button" tabindex="0">
+        <rect x="20" y="340" width="560" height="68" rx="10" class="vialetto"/>
+        <text x="300" y="396">Vialetto</text>
+      </g>
+      <g data-zona="strada" role="button" tabindex="0">
+        <rect x="20" y="424" width="560" height="76" rx="6" class="strada"/>
+        <path d="M40 462H560" class="mezzeria"/>
+        <text x="300" y="490">Strada</text>
+      </g>
+      <path class="cavo" d="M480 80H530Q552 80 552 102V520"/>
+      <g id="figura-persona" class="figura"><circle cy="-16" r="10"/><path d="M-13 18c0-15 6-23 13-23s13 8 13 23z"/></g>
+      <g id="figura-auto" class="figura"><rect x="-32" y="-12" width="64" height="24" rx="8"/><path d="M-16-12l8-12h18l10 12z"/><circle cx="-17" cy="13" r="7"/><circle cx="17" cy="13" r="7"/></g>
+    </svg>
+    <p id="conto" aria-live="polite"></p>
+  </section>
+
+  <section class="pannello">
+    <div id="decisione" class="calmo" aria-live="polite">
+      <h2 id="titolo">Tutto tranquillo</h2>
+      <p id="motivo">In modo «casa» chi sta in giardino o in soggiorno non fa scattare niente.</p>
+    </div>
+
+    <h3>Modo</h3>
+    <div class="scelta" role="group" aria-label="Modo">
+      <button data-modo="casa">Casa</button><button data-modo="notte">Notte</button><button data-modo="fuori">Fuori</button>
+    </div>
+
+    <h3>Chi c’è, secondo tre fonti inventate</h3>
+    <div class="fonti">
+      <button data-fonte="portachiavi">Portachiavi <strong></strong></button>
+      <button data-fonte="sensore">Sensore interno <strong></strong></button>
+      <button data-fonte="calendario">Calendario <strong></strong></button>
+    </div>
+    <p class="aiuto">Si inserisce da solo soltanto se tutte e tre dicono «fuori».</p>
+
+    <h3>E se salta tutto?</h3>
+    <div id="sentinella" class="calmo">
+      <p><b>Sentinella esterna</b> <span id="vita"></span></p>
+      <button id="spina">Stacca la corrente</button>
+    </div>
+
+    <h3>Diario</h3>
+    <ol id="diario"></ol>
+  </section>
+</main>
+<footer>Codice e prove nel repository <a href="https://github.com/framort/mini-antifurto">framort/mini-antifurto</a> · di <a href="https://mp-software.org">Francesco Mortillaro</a></footer>
+<script type="module" src="js/pagina/app.js"></script>
+</body>
+</html>

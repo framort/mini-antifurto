@@ -1,0 +1,20 @@
+{
+  "name": "mini-antifurto",
+  "version": "1.0.0",
+  "description": "Il cuore di un antifurto intelligente, in piccolo e simulato: motore a regole, sentinella e pagina per provarlo",
+  "license": "MIT",
+  "type": "module",
+  "private": true,
+  "engines": { "node": ">=24" },
+  "scripts": {
+    "tipi": "tsc --noEmit",
+    "test": "vitest run",
+    "build": "tsc -p tsconfig.pagina.json",
+    "avvia": "npm run build && node strumenti/servi.mjs"
+  },
+  "devDependencies": {
+    "@types/node": "24.10.1",
+    "typescript": "7.1.2",
+    "vitest": "5.1.2"
+  }
+}
