@@ -51,7 +51,7 @@ export function creaPalco({ fermo, passa }: { fermo: boolean; passa: (z: Zona) =
   /** il cartellino sopra chi passa: di notte e sul telefono si capisce al volo dov’è */
   function targa(testo: string, x: number, y: number) {
     const corpo = Math.min(54, Math.max(30, (13 * W) / (w || W)));
-    penna.font = `700 ${corpo}px Sans, sans-serif`;
+    penna.font = `700 ${corpo}px MPSans, sans-serif`;
     const largo = penna.measureText(testo).width + corpo * 1.1;
     const alto = corpo * 1.55;
     const su = Math.max(8, y - alto - corpo * 0.35);
